@@ -1,959 +1,243 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Hongyi Li - Ph.D. Student in Control Science and Engineering at Harbin Institute of Technology, Shenzhen." />
-  <title>Hongyi Li | Homepage</title>
-
-  <style>
-    :root {
-      --bg: #f7f8fc;
-      --paper: rgba(255, 255, 255, 0.82);
-      --paper-solid: #ffffff;
-      --ink: #182033;
-      --muted: #667085;
-      --soft: #98a2b3;
-      --line: rgba(30, 41, 59, 0.10);
-
-      --blue: #3b82f6;
-      --indigo: #6366f1;
-      --violet: #8b5cf6;
-      --cyan: #06b6d4;
-      --green: #10b981;
-      --orange: #f59e0b;
-
-      --blue-soft: rgba(59, 130, 246, 0.10);
-      --indigo-soft: rgba(99, 102, 241, 0.10);
-      --violet-soft: rgba(139, 92, 246, 0.10);
-      --cyan-soft: rgba(6, 182, 212, 0.10);
-      --green-soft: rgba(16, 185, 129, 0.10);
-      --orange-soft: rgba(245, 158, 11, 0.12);
-
-      --shadow-soft: 0 20px 70px rgba(15, 23, 42, 0.08);
-      --shadow-card: 0 14px 34px rgba(15, 23, 42, 0.06);
-
-      --radius-xl: 32px;
-      --radius-lg: 24px;
-      --radius-md: 18px;
-      --radius-pill: 999px;
-
-      --max-width: 1080px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family:
-        Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
-        "PingFang SC", "Microsoft YaHei", sans-serif;
-      line-height: 1.65;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.16), transparent 27rem),
-        radial-gradient(circle at 84% 4%, rgba(6, 182, 212, 0.13), transparent 25rem),
-        radial-gradient(circle at 65% 78%, rgba(245, 158, 11, 0.10), transparent 24rem),
-        linear-gradient(180deg, #fbfcff 0%, var(--bg) 46%, #f9fafb 100%);
-      background-attachment: fixed;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.34;
-      background-image:
-        radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(to bottom, black, transparent 65%);
-    }
-
-    a {
-      color: var(--indigo);
-      text-decoration: none;
-      transition:
-        color 0.18s ease,
-        background 0.18s ease,
-        border-color 0.18s ease,
-        transform 0.18s ease,
-        box-shadow 0.18s ease;
-    }
-
-    a:hover {
-      color: #4f46e5;
-    }
-
-    .page {
-      position: relative;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 28px 22px 56px;
-    }
-
-    .nav {
-      position: sticky;
-      top: 16px;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 12px 14px 12px 18px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 14px 38px rgba(15, 23, 42, 0.06);
-    }
-
-    .nav-name {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--ink);
-      font-weight: 850;
-      letter-spacing: -0.03em;
-      white-space: nowrap;
-    }
-
-    .nav-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--indigo), var(--cyan));
-      box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.12);
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 4px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 720;
-      padding: 7px 10px;
-      border-radius: var(--radius-pill);
-    }
-
-    .nav-links a:hover {
-      color: var(--ink);
-      background: rgba(99, 102, 241, 0.09);
-    }
-
-    .hero {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 190px;
-      gap: 40px;
-      align-items: center;
-      margin-top: 28px;
-      padding: 46px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.70)),
-        radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.15), transparent 22rem);
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -70px;
-      bottom: -90px;
-      width: 230px;
-      height: 230px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle, rgba(6, 182, 212, 0.18), transparent 68%);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 18px;
-      padding: 7px 12px;
-      border: 1px solid rgba(99, 102, 241, 0.18);
-      border-radius: var(--radius-pill);
-      background: rgba(99, 102, 241, 0.09);
-      color: #4f46e5;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-    }
-
-    .spark {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.14);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(24px, 5.8vw, 38px);
-      line-height: 1.02;
-      letter-spacing: -0.055em;
-    }
-
-
-    .name-cn {
-      display: inline-block;
-      margin-left: 12px;
-      color: var(--muted);
-      font-size: 0.56em;
-      font-weight: 760;
-      letter-spacing: -0.05em;
-      vertical-align: baseline;
-    }
-
-    .role {
-      margin: 20px 0 0;
-      color: var(--muted);
-      font-size: 18px;
-      line-height: 1.55;
-    }
-
-    .summary {
-      max-width: 700px;
-      margin: 22px 0 0;
-      color: #344054;
-      font-size: 17px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 28px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 10px 15px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.82);
-      color: #263142;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
-    }
-
-    .button.primary {
-      border-color: transparent;
-      color: #ffffff;
-      background: linear-gradient(135deg, var(--indigo), var(--blue));
-      box-shadow: 0 12px 26px rgba(79, 70, 229, 0.24);
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-      border-color: rgba(99, 102, 241, 0.22);
-      background: #ffffff;
-      color: var(--indigo);
-      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.08);
-    }
-
-    .button.primary:hover {
-      color: #ffffff;
-      background: linear-gradient(135deg, #4f46e5, #2563eb);
-      box-shadow: 0 16px 30px rgba(79, 70, 229, 0.28);
-    }
-
-    .plain-email {
-      display: inline-flex;
-      align-items: center;
-      min-height: 42px;
-      padding: 10px 14px;
-      border: 1px dashed rgba(99, 102, 241, 0.32);
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.58);
-      color: #475467;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1;
-      user-select: all;
-    }
-
-    .avatar-panel {
-      position: relative;
-      z-index: 2;
-      justify-self: end;
-      width: 184px;
-      padding: 10px;
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.58));
-      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.10);
-    }
-
-    .avatar-panel::before {
-      content: "";
-      position: absolute;
-      inset: -8px;
-      z-index: -1;
-      border-radius: 42px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(6, 182, 212, 0.20), rgba(245, 158, 11, 0.15));
-      opacity: 0.85;
-    }
-
-    .avatar {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: contain;
-      object-position: center;
-      border-radius: 22px;
-      background: #eef2ff;
-    }
-
-    main {
-      margin-top: 26px;
-    }
-
-    .section {
-      margin-top: 24px;
-      padding: 30px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: var(--paper);
-      backdrop-filter: blur(14px);
-      box-shadow: var(--shadow-card);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 22px;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 26px;
-      line-height: 1.18;
-      letter-spacing: -0.045em;
-    }
-
-    .section-note {
-      margin: 0;
-      color: var(--soft);
-      font-size: 14px;
-      font-weight: 650;
-    }
-
-    .profile-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .profile-card,
-    .research-card,
-    .project-card,
-    .publication {
-      position: relative;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.78);
-      overflow: hidden;
-    }
-
-    .profile-card {
-      padding: 18px;
-    }
-
-    .profile-card::before,
-    .research-card::before,
-    .project-card::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--indigo), var(--cyan));
-      opacity: 0.8;
-    }
-
-    .label {
-      margin-bottom: 5px;
-      color: var(--soft);
-      font-size: 12px;
-      font-weight: 850;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    .value {
-      color: #273244;
-      font-weight: 700;
-    }
-
-    .email-text {
-      color: #273244;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 760;
-      word-break: break-all;
-      user-select: all;
-    }
-
-    .research-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .research-card,
-    .project-card {
-      padding: 18px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-
-    .research-card:hover,
-    .project-card:hover,
-    .publication:hover {
-      transform: translateY(-2px);
-      border-color: rgba(99, 102, 241, 0.22);
-      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
-    }
-
-
-    .research-card h3,
-    .project-card h3 {
-      margin: 0 0 8px;
-      font-size: 17px;
-      line-height: 1.35;
-      letter-spacing: -0.025em;
-    }
-
-    .research-card p,
-    .project-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 10px;
-      border: 1px solid rgba(99, 102, 241, 0.16);
-      border-radius: var(--radius-pill);
-      background: rgba(99, 102, 241, 0.08);
-      color: #4f46e5;
-      font-size: 12px;
-      font-weight: 820;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    .tag.green {
-      border-color: rgba(16, 185, 129, 0.18);
-      background: rgba(16, 185, 129, 0.10);
-      color: #047857;
-    }
-
-    .publication-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .publication {
-      padding: 18px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-
-    .pub-topline {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 9px;
-    }
-
-    .year-badge,
-    .venue-badge {
-      display: inline-flex;
-      align-items: center;
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 850;
-      line-height: 1;
-    }
-
-    .year-badge {
-      padding: 5px 9px;
-      color: #3730a3;
-      background: rgba(99, 102, 241, 0.12);
-    }
-
-    .venue-badge {
-      padding: 5px 9px;
-      color: #475467;
-      background: rgba(248, 250, 252, 0.9);
-      border: 1px solid var(--line);
-    }
-
-    .pub-title {
-      margin: 0;
-      color: var(--ink);
-      font-size: 17px;
-      font-weight: 840;
-      line-height: 1.45;
-      letter-spacing: -0.018em;
-    }
-
-    .pub-authors {
-      margin: 7px 0 0;
-      color: #3f4a5a;
-      font-size: 14.5px;
-    }
-
-    .pub-venue {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .pub-links,
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 13px;
-    }
-
-    .small-link {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 10px;
-      border: 1px solid rgba(99, 102, 241, 0.20);
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.82);
-      color: #4f46e5;
-      font-size: 13px;
-      font-weight: 820;
-      line-height: 1;
-    }
-
-    .small-link:hover {
-      transform: translateY(-1px);
-      background: rgba(99, 102, 241, 0.09);
-      text-decoration: none;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .project-card::before {
-      background: linear-gradient(90deg, var(--green), var(--cyan));
-    }
-
-    .footer {
-      margin-top: 30px;
-      color: var(--soft);
-      text-align: center;
-      font-size: 14px;
-    }
-
-    .footer a {
-      color: var(--muted);
-      font-weight: 760;
-    }
-
-    @media (max-width: 860px) {
-      .page {
-        padding: 18px 14px 44px;
-      }
-
-      .nav {
-        position: static;
-        align-items: flex-start;
-        flex-direction: column;
-        border-radius: 24px;
-      }
-
-      .nav-links {
-        justify-content: flex-start;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 30px;
-      }
-
-      .avatar-panel {
-        order: -1;
-        justify-self: start;
-        width: 150px;
-        border-radius: 28px;
-      }
-
-      .avatar-panel::before {
-        border-radius: 36px;
-      }
-
-      .avatar {
-        border-radius: 22px;
-      }
-
-      .profile-grid,
-      .research-grid,
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section {
-        padding: 22px;
-      }
-
-      .section-header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    @media (max-width: 540px) {
-      .hero {
-        padding: 24px;
-        border-radius: 26px;
-      }
-
-      h1 {
-        font-size: 42px;
-      }
-
-      .name-cn {
-        display: block;
-        margin-left: 0;
-        margin-top: 8px;
-      }
-
-      .button,
-      .plain-email {
-        width: 100%;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hongyi Li, Ph.D. student at Harbin Institute of Technology, Shenzhen. Research in interpretable machine learning, optimization and predictive control.">
+<meta name="author" content="Hongyi Li">
+<title>Hongyi Li · Machine Learning and Control</title>
+<link rel="alternate" hreflang="zh-CN" href="zh.html">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="preload" href="assets/landscape.svg" as="image">
+<link rel="stylesheet" href="assets/main.css">
+<script defer src="assets/main.js"></script>
 </head>
-
 <body>
-  <div class="page">
-    <nav class="nav" aria-label="Primary navigation">
-      <a class="nav-name" href="#" aria-label="Back to top">
-        <span class="nav-dot" aria-hidden="true"></span>
-        Hongyi Li
-      </a>
-
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-
-    <header class="hero" id="about">
-      <div class="hero-content">
-        <div class="eyebrow"><span class="spark" aria-hidden="true"></span> Ph.D. Student · Control Science and Engineering</div>
-
-        <h1>Hongyi Li <span class="name-cn">李鸿懿</span></h1>
-
-        <p class="role">
-          Harbin Institute of Technology, Shenzhen<br />
-          哈尔滨工业大学（深圳）
-        </p>
-
-        <p class="summary">
-          My research interests include machine learning, tree-based models,
-          optimization algorithms, model predictive control, and distributed optimization.
-        </p>
-
-        <div class="hero-actions" id="contact">
-          <a class="button primary" href="https://github.com/Hongyi-Li-sz" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="button" href="#publications">Publications</a>
-        </div>
-      </div>
-
-      <div class="avatar-panel">
-        <img class="avatar" src="avatar.jpg" alt="Hongyi Li" />
-      </div>
-    </header>
-
-    <main>
-      <section class="section" aria-labelledby="profile-heading">
-        <div class="section-header">
-          <h2 id="profile-heading">Profile</h2>
-          <p class="section-note">Basic information</p>
-        </div>
-
-        <div class="profile-grid">
-          <div class="profile-card">
-            <div class="label">Position</div>
-            <div class="value">
-              Ph.D. Student in Control Science and Engineering<br />
-              控制科学与工程博士研究生
-            </div>
-          </div>
-
-          <div class="profile-card">
-            <div class="label">Affiliation</div>
-            <div class="value">
-              Harbin Institute of Technology, Shenzhen<br />
-              哈尔滨工业大学（深圳）
-            </div>
-          </div>
-
-          <div class="profile-card">
-            <div class="label">Advisor</div>
-            <div class="value">
-              Prof. Jun Xu<br />
-              许鋆教授
-            </div>
-          </div>
-
-          <div class="profile-card">
-            <div class="label">Email</div>
-            <div class="email-text">23b904015@stu.hit.edu.cn</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="research" aria-labelledby="research-heading">
-        <div class="section-header">
-          <h2 id="research-heading">Research</h2>
-          <p class="section-note">Research interests</p>
-        </div>
-
-        <div class="research-grid">
-          <article class="research-card">
-            <h3>Machine Learning & Tree-based Models</h3>
-            <p>Learning methods and model structures for tabular and structured data.</p>
-          </article>
-
-          <article class="research-card">
-            <h3>Optimization Algorithms</h3>
-            <p>Optimization methods for learning problems and structured decision models.</p>
-          </article>
-
-          <article class="research-card">
-            <h3>Model Predictive Control</h3>
-            <p>Control and optimization methods for energy, comfort, and large-scale systems.</p>
-          </article>
-        </div>
-
-        <div class="tags" aria-label="Research interest tags">
-          <span class="tag">Machine Learning</span>
-          <span class="tag">Tree-based Models</span>
-          <span class="tag">Optimization Algorithms</span>
-          <span class="tag">Model Predictive Control</span>
-          <span class="tag">Distributed Optimization</span>
-        </div>
-      </section>
-
-      <section class="section" id="publications" aria-labelledby="publications-heading">
-        <div class="section-header">
-          <h2 id="publications-heading">Selected Publications</h2>
-          <p class="section-note">Sorted by year</p>
-        </div>
-
-        <div class="publication-list" id="publication-list"></div>
-      </section>
-
-      <section class="section" id="projects" aria-labelledby="projects-heading">
-        <div class="section-header">
-          <h2 id="projects-heading">Projects</h2>
-          <p class="section-note">Code repositories</p>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card">
-            <h3>HRT-Boost</h3>
-            <p>Code for “Hinge Regression Trees and HRT-Boost”.</p>
-            <div class="project-links">
-              <a class="small-link" href="https://github.com/Hongyi-Li-sz/HRT-Boost" target="_blank" rel="noopener noreferrer">Code</a>
-              <a class="small-link" href="https://arxiv.org/pdf/2605.23422" target="_blank" rel="noopener noreferrer">PDF</a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <h3>Hinge Regression Tree</h3>
-            <p>Code for “Hinge Regression Tree: A Newton Method for Oblique Regression Tree Splitting”.</p>
-            <div class="project-links">
-              <a class="small-link" href="https://github.com/Hongyi-Li-sz/Hinge-Regression-Tree" target="_blank" rel="noopener noreferrer">Code</a>
-              <a class="small-link" href="https://openreview.net/forum?id=3pZwJB6SX9" target="_blank" rel="noopener noreferrer">Paper</a>
-              <a class="small-link" href="https://arxiv.org/pdf/2602.05371" target="_blank" rel="noopener noreferrer">PDF</a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <h3>Chinese LLM tool calling </h3>
-            <p>Code for “Chinese LLM tool calling”.</p>
-            <div class="project-links">
-              <a class="small-link" href="https://github.com/Hongyi-Li-sz/tool-calling-post-training" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      © Hongyi Li · <a href="https://github.com/Hongyi-Li-sz" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </footer>
+<svg class="defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><defs><g id="i-lang"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.2" ry="9.2"/><path d="M3 12h18"/></g><g id="i-arrow"><path d="M5 12h14m-6-6 6 6-6 6"/></g><g id="i-ext"><path d="M5 19 19 5M6 5h13v13"/></g><g id="i-mail"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M3 6l9 7 9-7"/></g><g id="i-up"><path d="M12 20V4m-6 6 6-6 6 6"/></g><g id="i-copy"><rect width="13" height="13" x="8" y="8" rx="2.2"/><path d="M15.5 5V4a2 2 0 0 0-2-2h-9A2 2 0 0 0 2.5 4v9A2 2 0 0 0 4.5 15H5"/></g><g id="i-file"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8L14 2Z"/><path d="M14 2v6h6M8 12.3h8M8 16.3h6"/></g><g id="i-menu"><path d="M3 6h18M3 12h18M3 18h18"/></g><g id="i-close"><path d="M5 5l14 14M19 5 5 19"/></g><g id="i-code"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></g><g id="i-quote"><path d="M3 14l3-9h5L9 12h1v7H3zm11 0 3-9h5l-2 7h1v7h-7z" stroke="none" fill="currentColor"/></g><g id="i-github"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.15c-3.22.7-3.9-1.36-3.9-1.36-.52-1.35-1.28-1.7-1.28-1.7-1.05-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.74.41-1.25.74-1.54-2.57-.29-5.27-1.28-5.27-5.7 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.19a11 11 0 0 1 5.78 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.59.23 2.77.11 3.05.75.82 1.2 1.85 1.2 3.1 0 4.44-2.7 5.42-5.27 5.71.42.36.78 1.05.78 2.12v3.18c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></g><g id="i-orcid"><circle cx="12" cy="12" r="11.2" fill="currentColor" stroke="none"/><circle cx="7.2" cy="6.5" r="1.1" fill="white" stroke="none"/><path stroke="white" d="M7.2 9.4v8M11 9h2.8a4.1 4.1 0 0 1 0 8.2H11V9Z" stroke-width="1.65"/></g><g id="i-degree"><path d="M1 9 12 4l11 5-11 5L1 9Zm4 2v6q7 5 14 0v-6m3 0v6"/></g><g id="i-award"><circle cx="12" cy="9" r="6.5"/><path d="m7.5 14-2 8 6.5-3 6.5 3-2-8"/></g></defs></svg>
+<a class="skip" href="#about">Skip to content</a>
+<header class="bar"><div class="wrap navline">
+<a class="brand" href="#about"><img src="assets/mark.svg" width="33" height="32" alt="">Hongyi Li</a>
+<nav id="nav" aria-label="Main navigation"><a href="#about">About</a>
+<a href="#research">Research</a>
+<a href="#publications">Publications</a>
+<a href="#experience">Internships</a>
+<a href="#education">Education</a></nav>
+<a class="language" hreflang="zh-CN" lang="zh-CN" href="zh.html"><svg class="ic lang" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-lang"/></svg>中文</a>
+<button type="button" class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic menu" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-menu"/></svg><svg class="ic close" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-close"/></svg></button>
+</div></header>
+<main class="wrap">
+<section class="intro" id="about">
+ <div class="intro-copy">
+  <div class="identity">
+   <div class="photo"><img src="assets/hongyi-li.jpg" width="585" height="828" alt="Portrait of Hongyi Li"></div>
+   <div class="byline">
+    <h1>Hongyi Li<span lang="zh-CN">李鸿懿</span></h1>
+    <p>Ph.D. Student in Control Science and Engineering</p>
+    <div class="school"><a class="" href="https://www.hitsz.edu.cn/" target="_blank" rel="noopener noreferrer">Harbin Institute of Technology, Shenzhen</a></div>
+   </div>
   </div>
-
-  <script>
-    const publications = [
-        {
-        year: 2026,
-        title: "Hinge Regression Tree: A Newton Method for Oblique Regression Tree Splitting",
-        authors: "<strong>Hongyi Li</strong>, Han Lin, and Jun Xu",
-        venue: "International Conference on Learning Representations (ICLR), 2026",
-        venueTag: "ICLR",
-        pdf: "https://arxiv.org/pdf/2602.05371",
-        paper: "https://openreview.net/forum?id=3pZwJB6SX9",
-        code: "https://github.com/Hongyi-Li-sz/Hinge-Regression-Tree",
-        firstAuthor: true
-      },
-        {
-        year: 2026,
-        title: "Region-Free Jumping ADMM: An Efficient Algorithm for Distributed MPC of Piecewise Affine Systems",
-        authors: "<strong>Hongyi Li</strong>, Jun Xu, and Hongwei Zhang",
-        venue: "International Journal of Robust and Nonlinear Control",
-        venueTag: "IJRNC",
-        firstAuthor: true
-      },
-        {
-        year: 2026,
-        title: "Shared-Partition Multi-Output Hinge Regression Trees for Explicit MPC Distillation in Chassis Control",
-        authors: "<strong>Hongyi Li</strong>, and Jun Xu",
-        venue: "IEEE Control Systems Letters",
-        venueTag: "IEEE L-CSS",
-        code: "https://github.com/Hongyi-Li-sz/hrt-8d-vehicle-chassis-mpc-distillation",
-        firstAuthor: true
-      },
-      {
-        year: 2026,
-        title: "Hinge Regression Trees and HRT-Boost: Newton-Optimized Oblique Learning for Compact Tabular Models",
-        authors: "<strong>Hongyi Li</strong>, Jun Xu, and Hong Yan",
-        venue: "Preprint",
-        venueTag: "Preprint",
-        pdf: "https://arxiv.org/pdf/2605.23422",
-        code: "https://github.com/Hongyi-Li-sz/HRT-Boost",
-        firstAuthor: true
-      },
-      {
-        year: 2025,
-        title: "Interpretable Multi-Agent Reinforcement Learning for Traffic Signal Control: Influence Mechanism and Piecewise Linear Approximation",
-        authors: "Zhiyue Luo, <strong>Hongyi Li</strong>, Jun Xu, and Fanglin Chen",
-        venue: "IEEE Transactions on Automation Science and Engineering (IEEE TASE), 2025",
-        venueTag: "IEEE TASE",
-        paper: "https://doi.org/10.1109/TASE.2025.3618243",
-        firstAuthor: false
-      },
-      {
-        year: 2026,
-        title: "Distributed Model Predictive Control for Energy and Comfort Optimization in Large Buildings Using Piecewise Affine Approximation",
-        authors: "<strong>Hongyi Li</strong>, Jun Xu, and JinFeng Liu",
-        venue: "IEEE Robotics and Automation Letters (IEEE RA-L), 2026",
-        venueTag: "IEEE RA-L",
-        pdf: "https://arxiv.org/pdf/2602.05376",
-        paper: "https://doi.org/10.1109/LRA.2026.3665065",
-        firstAuthor: true
-      },
-      {
-        year: 2025,
-        title: "Priority-Based Energy Allocation in Buildings Through Distributed Model Predictive Control",
-        authors: "<strong>Hongyi Li</strong>, Jun Xu, and Qianchuan Zhao",
-        venue: "IEEE Transactions on Automation Science and Engineering (IEEE TASE), 2025",
-        venueTag: "IEEE TASE",
-        pdf: "https://arxiv.org/pdf/2403.13648",
-        paper: "https://doi.org/10.1109/TASE.2024.3464612",
-        firstAuthor: true
-      },
-      {
-        year: 2024,
-        title: "Economic Model Predictive Control in Buildings Based on Piecewise Linear Approximation of Predicted Mean Vote Index",
-        authors: "<strong>Hongyi Li</strong>, Jun Xu, Qianchuan Zhao, and Sixin Wang",
-        venue: "IEEE Transactions on Automation Science and Engineering (IEEE TASE), 2024",
-        venueTag: "IEEE TASE",
-        paper: "https://doi.org/10.1109/TASE.2023.3279278",
-        firstAuthor: true
-      }
-    ];
-
-
-    const publicationList = document.getElementById("publication-list");
-
-    publications
-      .sort((a, b) => b.year - a.year)
-      .forEach((pub) => {
-        const article = document.createElement("article");
-        article.className = "publication";
-
-        article.innerHTML = `
-          <div class="pub-topline">
-            <span class="year-badge">${pub.year}</span>
-            <span class="venue-badge">${pub.venueTag || pub.venue}</span>
-            ${pub.firstAuthor ? '<span class="tag green">First Author</span>' : ""}
-          </div>
-          <h3 class="pub-title">${pub.title}</h3>
-          <p class="pub-authors">${pub.authors}</p>
-          <p class="pub-venue">${pub.venue}</p>
-          <div class="pub-links">
-            ${pub.pdf ? `<a class="small-link" href="${pub.pdf}" target="_blank" rel="noopener noreferrer">PDF</a>` : ""}
-            ${pub.paper ? `<a class="small-link" href="${pub.paper}" target="_blank" rel="noopener noreferrer">Paper</a>` : ""}
-            ${pub.code ? `<a class="small-link" href="${pub.code}" target="_blank" rel="noopener noreferrer">Code</a>` : ""}
-          </div>
-        `;
-
-        publicationList.appendChild(article);
-      });
-  </script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+  <p class="summary">I study interpretable machine learning, optimization, and model predictive control with <a class="" href="https://pwalclab.com/public/index.php?title=Team" target="_blank" rel="noopener noreferrer">Prof. Jun Xu</a>. We introduced the <a class="" href="https://openreview.net/forum?id=3pZwJB6SX9" target="_blank" rel="noopener noreferrer">Hinge Regression Tree</a> at ICLR&nbsp;2026.</p>
+  <div class="links" id="contact">
+   <a class="primary" href="Hongyi-Li-CV.pdf" target="_blank" rel="noopener noreferrer"><svg class="ic file" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-file"/></svg>View CV<svg class="ic ext" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-ext"/></svg></a>
+   <a href="mailto:23b904015@stu.hit.edu.cn" title="23b904015@stu.hit.edu.cn"><svg class="ic mail" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mail"/></svg>Email</a>
+   <a class="" href="https://github.com/Hongyi-Li-sz" target="_blank" rel="noopener noreferrer"><svg class="ic github" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-github"/></svg>GitHub</a>
+   <a class="" href="https://orcid.org/0000-0003-3585-7365" target="_blank" rel="noopener noreferrer"><svg class="ic orcid" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-orcid"/></svg>ORCID</a>
+  </div>
+ </div>
+ <div class="landscape" aria-hidden="true"></div>
+</section>
+<section id="research" class="block">
+ <div class="section-head"><h2>Research highlights</h2><a class="textlink" href="#publications">Publications<svg class="ic arrow" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"/></svg></a></div>
+ <div class="highlights"><article class="highlight tree">
+  <button type="button" class="art open-plot" aria-haspopup="dialog" aria-controls="plot-dialog" aria-label="Explore the hinge regression diagram" title="Explore the hinge regression diagram"><img src="assets/tree.svg" width="420" height="182" alt="Illustration of an oblique split and its decision tree"><svg class="zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+  <a href="https://openreview.net/forum?id=3pZwJB6SX9" target="_blank" rel="noopener noreferrer" class="card-link">
+    <div class="venue">ICLR 2026</div>
+    <h3>Hinge Regression Tree <svg class="ic ext" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-ext"/></svg></h3>
+  </a>
+  <p>A damped Newton method learns an oblique split where two linear predictors meet.</p>
+</article>
+<article class="highlight chassis">
+  <a class="art" href="https://doi.org/10.1109/LCSYS.2026.3721668" target="_blank" rel="noopener noreferrer"><img src="assets/chassis.svg" width="420" height="182" alt="Illustration of a chassis controller tracking a curved path"></a>
+  <a href="https://doi.org/10.1109/LCSYS.2026.3721668" target="_blank" rel="noopener noreferrer" class="card-link">
+    <div class="venue">IEEE L-CSS 2026</div>
+    <h3>Vehicle chassis control <svg class="ic ext" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-ext"/></svg></h3>
+  </a>
+  <p>A single tree predicts all control outputs in <strong>0.027 ms</strong> per step in our chassis experiment.</p>
+</article>
+<article class="highlight building">
+  <a class="art" href="https://doi.org/10.1109/LRA.2026.3665065" target="_blank" rel="noopener noreferrer"><img src="assets/building.svg" width="420" height="182" alt="Illustration of connected building zones"></a>
+  <a href="https://doi.org/10.1109/LRA.2026.3665065" target="_blank" rel="noopener noreferrer" class="card-link">
+    <div class="venue">IEEE RA-L 2026</div>
+    <h3>MPC for buildings <svg class="ic ext" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-ext"/></svg></h3>
+  </a>
+  <p>In a 36-zone simulation, distributed MPC cut runtime by <strong>86%</strong> versus centralized MPC.</p>
+</article>
+</div>
+</section>
+<section id="publications" class="block">
+ <div class="section-head"><h2>Selected publications</h2><div class="filters" role="group" aria-label="Filter publications"><button data-tag="all" aria-pressed="true">All</button><button data-tag="ml" aria-pressed="false">Machine learning</button><button data-tag="control" aria-pressed="false">Control</button></div></div>
+ <div class="papers"><article class="publication" data-cat="ml">
+  <div class="pub-meta"><span>ICLR</span><time>2026</time></div>
+  <div><h3 lang="en"><a class="" href="https://openreview.net/forum?id=3pZwJB6SX9" target="_blank" rel="noopener noreferrer">Hinge Regression Tree: A Newton Method for Oblique Regression Tree Splitting</a></h3>
+    <p class="authors"><strong>Hongyi Li</strong>, Han Lin, Jun Xu</p>
+    <div class="resources"><a class="" href="https://openreview.net/forum?id=3pZwJB6SX9" target="_blank" rel="noopener noreferrer">Paper</a><a class="" href="https://arxiv.org/pdf/2602.05371" target="_blank" rel="noopener noreferrer">PDF</a><a class="" href="https://github.com/Hongyi-Li-sz/Hinge-Regression-Tree" target="_blank" rel="noopener noreferrer"><svg class="ic code" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-code"/></svg>Code</a><button class="cite" type="button" aria-haspopup="dialog" aria-label="Cite HRT">BibTeX</button></div>
+    <template>@inproceedings{Li2026HRT,
+  author = {Hongyi Li and Han Lin and Jun Xu},
+  title = {{Hinge Regression Tree: A Newton Method for Oblique Regression Tree Splitting}},
+  booktitle = {The Fourteenth International Conference on Learning Representations},
+  year = {2026},
+  url = {https://openreview.net/forum?id=3pZwJB6SX9}
+}</template>
+  </div>
+</article>
+<article class="publication" data-cat="ml control">
+  <div class="pub-meta"><span>IEEE L-CSS</span><time>2026</time></div>
+  <div><h3 lang="en"><a class="" href="https://doi.org/10.1109/LCSYS.2026.3721668" target="_blank" rel="noopener noreferrer">Shared-Partition Multi-Output Hinge Regression Trees for Explicit MPC Distillation in Chassis Control</a></h3>
+    <p class="authors"><strong>Hongyi Li</strong>, Jun Xu</p>
+    <div class="resources"><a class="" href="https://doi.org/10.1109/LCSYS.2026.3721668" target="_blank" rel="noopener noreferrer">Paper</a><a class="" href="https://github.com/Hongyi-Li-sz/hrt-8d-vehicle-chassis-mpc-distillation" target="_blank" rel="noopener noreferrer"><svg class="ic code" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-code"/></svg>Code</a><button class="cite" type="button" aria-haspopup="dialog" aria-label="Cite SPHRT">BibTeX</button></div>
+    <template>@article{Li2026SPHRT,
+  author = {Hongyi Li and Jun Xu},
+  title = {{Shared-Partition Multi-Output Hinge Regression Trees for Explicit MPC Distillation in Chassis Control}},
+  journal = {IEEE Control Systems Letters},
+  year = {2026},
+  volume = {10},
+  pages = {2233--2238},
+  doi = {10.1109/LCSYS.2026.3721668}
+}</template>
+  </div>
+</article>
+<article class="publication" data-cat="control">
+  <div class="pub-meta"><span>IEEE RA-L</span><time>2026</time></div>
+  <div><h3 lang="en"><a class="" href="https://doi.org/10.1109/LRA.2026.3665065" target="_blank" rel="noopener noreferrer">Distributed Model Predictive Control for Energy and Comfort Optimization in Large Buildings Using Piecewise Affine Approximation</a></h3>
+    <p class="authors"><strong>Hongyi Li</strong>, Jun Xu, Jinfeng Liu</p>
+    <div class="resources"><a class="" href="https://doi.org/10.1109/LRA.2026.3665065" target="_blank" rel="noopener noreferrer">Paper</a><a class="" href="https://arxiv.org/pdf/2602.05376" target="_blank" rel="noopener noreferrer">PDF</a><button class="cite" type="button" aria-haspopup="dialog" aria-label="Cite BuildingMPC">BibTeX</button></div>
+    <template>@article{Li2026BuildingMPC,
+  author = {Hongyi Li and Jun Xu and Jinfeng Liu},
+  title = {{Distributed Model Predictive Control for Energy and Comfort Optimization in Large Buildings Using Piecewise Affine Approximation}},
+  journal = {IEEE Robotics and Automation Letters},
+  year = {2026},
+  volume = {11},
+  number = {4},
+  pages = {4147--4154},
+  doi = {10.1109/LRA.2026.3665065}
+}</template>
+  </div>
+</article>
+<article class="publication" data-cat="control">
+  <div class="pub-meta"><span>IJRNC</span><time>2026</time></div>
+  <div><h3 lang="en"><a class="" href="https://doi.org/10.1002/rnc.70910" target="_blank" rel="noopener noreferrer">Region-Free Jumping ADMM: An Efficient Algorithm for Distributed MPC of Piecewise Affine Systems</a></h3>
+    <p class="authors"><strong>Hongyi Li</strong>, Jun Xu, Hongwei Zhang</p>
+    <div class="resources"><a class="" href="https://doi.org/10.1002/rnc.70910" target="_blank" rel="noopener noreferrer">Paper</a><button class="cite" type="button" aria-haspopup="dialog" aria-label="Cite RFJA">BibTeX</button></div>
+    <template>@article{Li2026RFJA,
+  author = {Hongyi Li and Jun Xu and Hongwei Zhang},
+  title = {{Region-Free Jumping ADMM: An Efficient Algorithm for Distributed MPC of Piecewise Affine Systems}},
+  journal = {International Journal of Robust and Nonlinear Control},
+  year = {2026},
+  doi = {10.1002/rnc.70910}
+}</template>
+  </div>
+</article>
+<article class="publication" data-cat="ml">
+  <div class="pub-meta"><span>Preprint</span><time>2026</time></div>
+  <div><h3 lang="en"><a class="" href="https://arxiv.org/abs/2605.23422" target="_blank" rel="noopener noreferrer">Hinge Regression Trees and HRT-Boost: Newton-Optimized Oblique Learning for Compact Tabular Models</a></h3>
+    <p class="authors"><strong>Hongyi Li</strong>, Jun Xu, Hong Yan</p>
+    <div class="resources"><a class="" href="https://arxiv.org/abs/2605.23422" target="_blank" rel="noopener noreferrer">Paper</a><a class="" href="https://arxiv.org/pdf/2605.23422" target="_blank" rel="noopener noreferrer">PDF</a><a class="" href="https://github.com/Hongyi-Li-sz/HRT-Boost" target="_blank" rel="noopener noreferrer"><svg class="ic code" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-code"/></svg>Code</a><button class="cite" type="button" aria-haspopup="dialog" aria-label="Cite HRTBoost">BibTeX</button></div>
+    <template>@misc{Li2026HRTBoost,
+  author = {Hongyi Li and Jun Xu and Hong Yan},
+  title = {{Hinge Regression Trees and HRT-Boost: Newton-Optimized Oblique Learning for Compact Tabular Models}},
+  year = {2026},
+  archivePrefix = {arXiv},
+  eprint = {2605.23422},
+  url = {https://arxiv.org/abs/2605.23422}
+}</template>
+  </div>
+</article>
+<article class="publication" data-cat="control">
+  <div class="pub-meta"><span>IEEE TASE</span><time>2025</time></div>
+  <div><h3 lang="en"><a class="" href="https://doi.org/10.1109/TASE.2024.3464612" target="_blank" rel="noopener noreferrer">Priority-Based Energy Allocation in Buildings Through Distributed Model Predictive Control</a></h3>
+    <p class="authors"><strong>Hongyi Li</strong>, Jun Xu, Qianchuan Zhao</p>
+    <div class="resources"><a class="" href="https://doi.org/10.1109/TASE.2024.3464612" target="_blank" rel="noopener noreferrer">Paper</a><a class="" href="https://arxiv.org/pdf/2403.13648" target="_blank" rel="noopener noreferrer">PDF</a><button class="cite" type="button" aria-haspopup="dialog" aria-label="Cite Priority">BibTeX</button></div>
+    <template>@article{Li2025Priority,
+  author = {Hongyi Li and Jun Xu and Qianchuan Zhao},
+  title = {{Priority-Based Energy Allocation in Buildings Through Distributed Model Predictive Control}},
+  journal = {IEEE Transactions on Automation Science and Engineering},
+  year = {2025},
+  volume = {22},
+  pages = {7516--7529},
+  doi = {10.1109/TASE.2024.3464612}
+}</template>
+  </div>
+</article>
+<article class="publication" data-cat="ml control">
+  <div class="pub-meta"><span>IEEE TASE</span><time>2025</time></div>
+  <div><h3 lang="en"><a class="" href="https://doi.org/10.1109/TASE.2025.3618243" target="_blank" rel="noopener noreferrer">Interpretable Multi-Agent Reinforcement Learning for Traffic Signal Control: Influence Mechanism and Piecewise Linear Approximation</a></h3>
+    <p class="authors">Zhiyue Luo, <strong>Hongyi Li</strong>, Jun Xu, Fanglin Chen</p>
+    <div class="resources"><a class="" href="https://doi.org/10.1109/TASE.2025.3618243" target="_blank" rel="noopener noreferrer">Paper</a><button class="cite" type="button" aria-haspopup="dialog" aria-label="Cite Traffic">BibTeX</button></div>
+    <template>@article{Luo2025Traffic,
+  author = {Zhiyue Luo and Hongyi Li and Jun Xu and Fanglin Chen},
+  title = {{Interpretable Multi-Agent Reinforcement Learning for Traffic Signal Control: Influence Mechanism and Piecewise Linear Approximation}},
+  journal = {IEEE Transactions on Automation Science and Engineering},
+  year = {2025},
+  volume = {22},
+  pages = {22371--22383},
+  doi = {10.1109/TASE.2025.3618243}
+}</template>
+  </div>
+</article>
+<article class="publication" data-cat="control">
+  <div class="pub-meta"><span>IEEE TASE</span><time>2024</time></div>
+  <div><h3 lang="en"><a class="" href="https://doi.org/10.1109/TASE.2023.3279278" target="_blank" rel="noopener noreferrer">Economic Model Predictive Control in Buildings Based on Piecewise Linear Approximation of Predicted Mean Vote Index</a></h3>
+    <p class="authors"><strong>Hongyi Li</strong>, Jun Xu, Qianchuan Zhao, Sixin Wang</p>
+    <div class="resources"><a class="" href="https://doi.org/10.1109/TASE.2023.3279278" target="_blank" rel="noopener noreferrer">Paper</a><button class="cite" type="button" aria-haspopup="dialog" aria-label="Cite Economic">BibTeX</button></div>
+    <template>@article{Li2024Economic,
+  author = {Hongyi Li and Jun Xu and Qianchuan Zhao and Sixin Wang},
+  title = {{Economic Model Predictive Control in Buildings Based on Piecewise Linear Approximation of Predicted Mean Vote Index}},
+  journal = {IEEE Transactions on Automation Science and Engineering},
+  year = {2024},
+  volume = {21},
+  number = {3},
+  pages = {3384--3395},
+  doi = {10.1109/TASE.2023.3279278}
+}</template>
+  </div>
+</article>
+</div>
+</section>
+<section id="experience" class="block">
+ <div class="section-head"><h2>Internships</h2></div>
+ <div class="jobs"><article class="job">
+  <h3>JD Technology</h3><span class="role">LLM Algorithms</span><time>Aug 2026 – Present</time>
+</article><article class="job">
+  <h3>Leju Robotics</h3><span class="role">Embodied AI</span><time>Jun – Aug 2026</time>
+</article></div>
+</section>
+<section id="education" class="block education">
+ <div><h2>Education</h2>
+ <h3><svg class="ic degree" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-degree"/></svg>Harbin Institute of Technology</h3>
+ <ul><li><time>2023 – 2027 (expected)</time><div>Ph.D. in Control Science and Engineering</div></li><li><time>2020 – 2023</time><div>Master’s in Control Science and Engineering</div></li><li><time>2016 – 2020</time><div>Bachelor’s in Automation</div></li></ul></div>
+ <div><h2>Honors &amp; service</h2>
+ <ul class="awards"><li>NeurIPS Top Reviewer</li><li>National Scholarship</li><li>Outstanding Student of Heilongjiang Province</li><li>Outstanding Graduate, undergraduate and master’s programs</li></ul></div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Hongyi Li</span><div><a class="mail-address" href="mailto:23b904015@stu.hit.edu.cn"><svg class="ic mail" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mail"/></svg>23b904015@stu.hit.edu.cn</a><button class="copy-mail" aria-label="Copy email address" title="Copy email address" data-copy="email"><svg class="ic copy" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-copy"/></svg></button></div><a class="textlink" href="#about">Back to top<svg class="ic up" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-up"/></svg></a></div></footer>
+<dialog aria-labelledby="dialog-title">
+ <div class="dialog-head"><h2 id="dialog-title">BibTeX</h2><button type="button" class="dismiss" aria-label="Close"><svg class="ic close" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-close"/></svg></button></div>
+ <pre tabindex="0"></pre>
+ <div class="dialog-actions"><button type="button" data-copy="cite" class="primary"><svg class="ic copy" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-copy"/></svg>Copy BibTeX</button></div>
+ <div class="status" role="status"></div>
+</dialog>
+<dialog id="plot-dialog" aria-labelledby="plot-title">
+ <div class="dialog-head"><h2 id="plot-title">Hinge regression</h2><button type="button" class="dismiss" aria-label="Close"><svg class="ic close" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-close"/></svg></button></div>
+ <div class="model">
+   <img src="assets/surface.svg" alt="Two linear predictors intersect along an oblique line." width="600" height="365" id="surface">
+   <img src="assets/partition.svg" alt="The projection of the intersection separates the two regions." width="600" height="365" id="partition" hidden>
+ </div>
+ <div class="model-control" role="group" aria-label="Diagram view">
+   <button data-view="surface" aria-controls="surface" aria-pressed="true">Surface</button>
+   <button data-view="partition" aria-controls="partition" aria-pressed="false">Partition</button>
+ </div>
+ <p class="model-note">The two predictors agree along the dark line. Projecting it onto the input plane gives the split between the two regions.</p>
+</dialog>
+<div id="toast" role="status"></div>
 </body>
 </html>
