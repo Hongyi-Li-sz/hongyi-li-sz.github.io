@@ -93,6 +93,89 @@
     });
   }
   one('.open-plot').addEventListener('click', () => one('#plot-dialog').showModal());
+  // Only request a movie when the visitor chooses to watch it.
+  const film = one('#hrt-video');
+  const player = film.querySelector('video');
+  const error = film.querySelector('.video-error');
+  const chapters = many('#hrt-video [data-seconds]');
+  const editions = many('#hrt-video [data-edition]');
+  let selected = editions[0];
+  let position = 0;
+  function syncChapter() {
+    let current = chapters[0];
+    for (const b of chapters) {
+      if (position >= Number(b.dataset.seconds)) current = b;
+    }
+    for (const b of chapters) {
+      if (b === current) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    }
+  }
+  function playFilm() {
+    player.play().catch(() => {
+      if (player.error && film.open) error.hidden = false;
+    });
+  }
+  function loadEdition(link, start, playing) {
+    selected = link;
+    for (const option of editions) {
+      if (option === selected) option.setAttribute('aria-current', 'true');
+      else option.removeAttribute('aria-current');
+    }
+    error.hidden = true;
+    error.querySelector('a').href = link.href;
+    position = start;
+    const rate = player.playbackRate;
+    player.pause();
+    player.preload = 'auto';
+    player.src = link.href;
+    player.defaultPlaybackRate = rate;
+    player.playbackRate = rate;
+    if (start) player.currentTime = start;
+    syncChapter();
+    if (playing) playFilm();
+  }
+  const plainClick = e => !e.ctrlKey && !e.shiftKey && !e.metaKey && !e.altKey;
+  for (const link of many('.open-video, .silent-video')) {
+    link.addEventListener('click', e => {
+      if (!plainClick(e) || !film.showModal) return;
+      e.preventDefault();
+      film.showModal();
+      loadEdition(editions.find(option => option.href === link.href) || editions[0], 0, true);
+    });
+  }
+  for (const option of editions) {
+    option.addEventListener('click', e => {
+      if (!plainClick(e)) return;
+      e.preventDefault();
+      if (option === selected && !player.error) return;
+      const start = player.ended ? 0 : (player.readyState ? player.currentTime : position);
+      loadEdition(option, start, !player.paused || !!player.error);
+    });
+  }
+  for (const b of chapters) {
+    b.addEventListener('click', () => {
+      position = Number(b.dataset.seconds);
+      player.currentTime = position;
+      syncChapter();
+      playFilm();
+    });
+  }
+  player.addEventListener('timeupdate', () => {
+    if (player.readyState && !player.seeking) {
+      position = player.currentTime;
+      syncChapter();
+    }
+  });
+  player.addEventListener('error', () => {
+    if (film.open && player.hasAttribute('src')) error.hidden = false;
+  });
+  film.addEventListener('close', () => {
+    player.pause();
+    player.removeAttribute('src');
+    player.preload = 'none';
+    player.load();
+  });
   for(const dialog of many('dialog')) {
     dialog.querySelector('.dismiss').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click',e => {
